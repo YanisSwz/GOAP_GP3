@@ -1,0 +1,58 @@
+using System;
+using UnityEngine;
+
+[Flags]
+public enum WorldStateProperty
+{
+    None = 0,
+    HasOre = 1 << 1,
+    HasSteel = 1 << 2,
+    IsNearOre = 1 << 3,
+    IsNearFurnace = 1 << 4,
+    IsNearChest = 1 << 5,
+    IsChestEmpty = 1 << 5
+}
+
+public enum CompareType
+{
+    Any,
+    All,
+    Exact,
+    None
+}
+
+[System.Serializable]
+public class WorldState
+{
+    public WorldState(WorldState other) 
+    {
+        properties = other.properties;
+    }
+
+    [SerializeField]
+    private WorldStateProperty properties = WorldStateProperty.None;
+    public WorldStateProperty Properties { get { return properties; } }
+
+    public void SetProperty(WorldStateProperty property, bool value)
+    {
+        properties = value ? (properties | property) : (properties & ~property);
+    }
+
+    public bool CheckProperty(WorldStateProperty property, CompareType compareType = CompareType.All)
+    {
+        switch (compareType)
+        {
+            case CompareType.Any:
+                return (properties & property) != 0;
+            case CompareType.All:
+                return (properties & property) == property;
+            case CompareType.Exact:
+                return properties == property;
+            case CompareType.None:
+                return (properties & property) == 0;
+
+            default:
+                return false;
+        }
+    }
+}
