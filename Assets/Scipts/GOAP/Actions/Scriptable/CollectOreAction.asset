@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CollectOreAction
   m_EditorClassIdentifier: Assembly-CSharp::CollectOreAction
   action:
-    actionName: 
+    actionName: CollectOre
     baseCost: 1
     costModifiers: []
     mustHaveProperties: 8

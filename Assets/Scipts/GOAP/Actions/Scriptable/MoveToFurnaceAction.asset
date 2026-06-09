@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MoveToFurnaceAction
   m_EditorClassIdentifier: Assembly-CSharp::MoveToFurnaceAction
   action:
-    actionName: 
+    actionName: MoveToFurnace
     baseCost: 1
     costModifiers: []
     mustHaveProperties: 2

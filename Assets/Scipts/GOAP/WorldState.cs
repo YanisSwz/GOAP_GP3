@@ -10,7 +10,7 @@ public enum WorldStateProperty
     IsNearOre = 1 << 3,
     IsNearFurnace = 1 << 4,
     IsNearChest = 1 << 5,
-    IsChestEmpty = 1 << 5
+    IsChestFull = 1 << 6
 }
 
 public enum CompareType

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using System.Linq;
+using System.Diagnostics;
 using TMPro;
 
 [RequireComponent(typeof(NavMeshAgent))]
@@ -10,15 +10,19 @@ public class Agent : MonoBehaviour
     protected NavMeshAgent _navMeshAgent;
     public NavMeshAgent NavMeshAgent { get { return _navMeshAgent; } }
 
-    private GameObject _currentTarget = null;
     private OreChunk currentChunk = null;
     public OreChunk CurrentChunk { get { return currentChunk; } set { currentChunk = value; } }
     
     private Furnace currentFurnace = null;
     public Furnace CurrentFurnace { get { return currentFurnace; } set { currentFurnace = value; } }
 
+    private Chest currentChest = null;
+    public Chest CurrentChest { get { return currentChest; } set { currentChest = value; } }
+
     [SerializeField]
     private TextMeshProUGUI text;
+    [SerializeField]
+    private TextMeshProUGUI planText;
 
     [SerializeField]
     private Planner planner;
@@ -49,7 +53,10 @@ public class Agent : MonoBehaviour
 
     protected virtual void Start()
     {
+        Stopwatch stopwatch = Stopwatch.StartNew();
         plan = planner.BuildPlan(worldState, availableActions, goals[0]);
+        stopwatch.Stop();
+        text.text = "plan created in: " + stopwatch.Elapsed.TotalMilliseconds.ToString("f3") + "ms";
     }
 
     protected virtual void Update() 
@@ -82,10 +89,34 @@ public class Agent : MonoBehaviour
             }
         }
 
+        if (currentChest == null)
+        {
+            float closest = Mathf.Infinity;
+            foreach (Chest chest in World.Instance.Chests)
+            {
+                float dist = Vector3.Distance(transform.position, chest.transform.position);
+                if (dist < closest)
+                {
+                    closest = dist;
+                    currentChest = chest;
+                }
+            }
+        }
+
         if (plan != null && !plan.IsComplete)
         {
             plan.Execute(ref worldState);
-            text.text = plan.currentAction.ToString();
+            planText.text = "";
+            for (int i = 0; i < plan.actions.Count; ++i) 
+            {
+                if (plan.actions[i] == plan.currentAction)
+                    planText.text += "<u><b>" + plan.actions[i].Name + "</b></u>";
+                else
+                    planText.text += plan.actions[i].Name;
+                
+                if(i != plan.actions.Count - 1)
+                    planText.text += "-> ";
+            }
         }
     }
 

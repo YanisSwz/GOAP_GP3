@@ -7,10 +7,12 @@ public class Goal
     private float weight = 0f;
 
     [SerializeField]
-    private WorldState desiredWorldState;
+    private WorldStateProperty desiredWorldStateProperties;
+    [SerializeField]
+    private WorldStateProperty excludedWorldStateProperties;
 
     public bool GoalAchieved(WorldState worldState) 
     {
-        return worldState.CheckProperty(desiredWorldState.Properties, CompareType.All);
+        return worldState.CheckProperty(desiredWorldStateProperties, CompareType.All) && worldState.CheckProperty(excludedWorldStateProperties, CompareType.None);
     }
 }

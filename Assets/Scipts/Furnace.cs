@@ -7,7 +7,7 @@ public class Furnace : MonoBehaviour
     public Transform IronVisual;
     public Transform ProgressBarRoot;
     public Transform ProgressBar;
-    public static int OreCost = 2;
+    public static int OreCost = 1;
     public static int MaxQueued = 3;
     [SerializeField] private float _craftTime = 5;
     private int _craftQueue = 0;
@@ -27,7 +27,7 @@ public class Furnace : MonoBehaviour
         World.Instance.UnregisterFurnace(this);
     }
 
-    public bool CanCraft(int oreAmount = 2)
+    public bool CanCraft(int oreAmount = 1)
     {
         return oreAmount >= OreCost && _craftQueue < MaxQueued;
     }
