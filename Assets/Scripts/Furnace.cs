@@ -8,7 +8,7 @@ public class Furnace : MonoBehaviour
     public Transform ProgressBarRoot;
     public Transform ProgressBar;
     public static int OreCost = 3;
-    public static int MaxQueued = 3;
+    public static int MaxQueued = 1;
     [SerializeField] private float _craftTime = 5;
     private int _craftQueue = 0;
 
@@ -16,7 +16,7 @@ public class Furnace : MonoBehaviour
 
     private float _craftTimer = 0.0f;
     private bool _isCrafting = false;
-    public bool IsFull() { return _barCrafted > 0; }
+    public bool HasIron() { return _barCrafted > 0; }
 
     private void Start()
     {

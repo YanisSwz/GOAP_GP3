@@ -20,6 +20,22 @@ public class MoveToFullFurnace : MoveTo
         }
     }
 
+    public override void Execute(ref WorldState worldState)
+    {
+        if (owner.TargetFurnace == null || !owner.TargetFurnace.HasIron())
+        {
+            Fail();
+            return;
+        }
+
+        if (owner.ReachedDestination())
+        {
+            isComplete = true;
+            owner.NavMeshAgent.SetDestination(owner.transform.position);
+            ApplyEffects(ref worldState);
+        }
+    }
+
     public override void Fail()
     {
         base.Fail();

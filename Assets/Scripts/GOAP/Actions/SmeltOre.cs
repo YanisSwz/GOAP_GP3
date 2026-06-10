@@ -5,7 +5,7 @@ public class SmeltOre : Action
 {
     public override void Execute(ref WorldState worldState)
     {
-        if(owner.TargetFurnace == null) 
+        if(owner.TargetFurnace == null || !owner.TargetFurnace.CanCraft(owner.OreCount)) 
         {
             Fail();
             return;

@@ -5,9 +5,11 @@ public class Goal
 {
     [SerializeField]
     protected string goalName = "";
-
+    public string Name {  get { return goalName; } }
     [SerializeField]
     protected float weight = 0f;
+    [SerializeField]
+    protected float maxWeight = 0f;
     public float Weight { get { return weight; } }
 
     [SerializeField]
@@ -22,6 +24,6 @@ public class Goal
         return worldState.CheckProperty(desiredWorldStateProperties, CompareType.All) && worldState.CheckProperty(excludedWorldStateProperties, CompareType.None);
     }
 
-    public virtual bool IsRelevant(WorldState worldState) { return true; }
+    public virtual bool IsRelevant(WorldState worldState) { return worldState.CheckProperty(relevantWorldStateProperties); }
     public virtual void Evaluate(WorldState worldState) { }
 }

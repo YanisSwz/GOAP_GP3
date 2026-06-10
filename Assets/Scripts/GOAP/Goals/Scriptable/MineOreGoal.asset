@@ -15,5 +15,7 @@ MonoBehaviour:
   goal:
     goalName: MineOre
     weight: 0
+    maxWeight: 1
+    relevantWorldStateProperties: 0
     desiredWorldStateProperties: 2
     excludedWorldStateProperties: 0

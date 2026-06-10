@@ -99,31 +99,32 @@ public class Agent : MonoBehaviour
 
     private void UpdateWorldState() 
     {
-        if (targetChunk == null || Vector3.Distance(transform.position, targetChunk.transform.position) > 0.5f)
+        if (targetChunk == null || Vector3.Distance(transform.position, targetChunk.transform.position) > navMeshAgent.stoppingDistance + 0.1f)
             worldState.SetProperty(WorldStateProperty.IsNearOre, false);
 
-        if (targetChest == null || Vector3.Distance(transform.position, targetChest.transform.position) > 0.5f)
+        if (targetChest == null || Vector3.Distance(transform.position, targetChest.transform.position) > navMeshAgent.stoppingDistance + 0.1f)
             worldState.SetProperty(WorldStateProperty.IsNearChest, false);
 
-        if (targetFurnace == null)
+        if (targetFurnace == null || Vector3.Distance(transform.position, targetFurnace.transform.position) > navMeshAgent.stoppingDistance + 0.1f)
         {
-            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, false);
+            worldState.SetProperty(WorldStateProperty.IsNearIronFurnace, false);
             worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, false);
         }
-        else if (targetFurnace.IsFull() && worldState.CheckProperty(WorldStateProperty.IsNearFullFurnace, CompareType.None))
+        else 
         {
-            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, true);
-        }
-        else if (!targetFurnace.IsFull() && worldState.CheckProperty(WorldStateProperty.IsNearFullFurnace))
-        {
-            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, false);
-            worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, true);
-        }
-        else if (Vector3.Distance(transform.position, targetFurnace.transform.position) > 0.5f)
-        {
-            targetFurnace = null;
-            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, false);
-            worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, false);
+            if (targetFurnace.HasIron() && worldState.CheckProperty(WorldStateProperty.IsNearIronFurnace, CompareType.None))
+            {
+                worldState.SetProperty(WorldStateProperty.IsNearIronFurnace, true);
+            }
+            else if (!targetFurnace.HasIron() && worldState.CheckProperty(WorldStateProperty.IsNearIronFurnace))
+            {
+                worldState.SetProperty(WorldStateProperty.IsNearIronFurnace, false);
+                worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, true);
+            }
+            else if(!targetFurnace.CanCraft(oreCount) && worldState.CheckProperty(WorldStateProperty.IsNearAvailableFurnace))
+            {
+                worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, false);
+            }
         }
 
     }
@@ -131,20 +132,27 @@ public class Agent : MonoBehaviour
     private void PrintPlan()
     {
         if (text)
-            text.text = "plan created in: " + stopwatch.Elapsed.TotalMilliseconds.ToString("f3") + "ms";
+            text.text = currentGoal.Name + "\n" + stopwatch.Elapsed.TotalMilliseconds.ToString("f3") + "ms";
 
         if (planText)
         {
             planText.text = "";
-            for (int i = 0; i < plan.actions.Count; ++i)
+            if (plan == null)
             {
-                if (plan.actions[i] == plan.currentAction)
-                    planText.text += "<u><b>" + plan.actions[i].Name + "</b></u>";
-                else
-                    planText.text += plan.actions[i].Name;
+                planText.text = "No plan";
+            }
+            else
+            {
+                for (int i = 0; i < plan.actions.Count; ++i)
+                {
+                    if (plan.actions[i] == plan.currentAction)
+                        planText.text += "<u><b>" + plan.actions[i].Name + "</b></u>";
+                    else
+                        planText.text += plan.actions[i].Name;
 
-                if (i != plan.actions.Count - 1)
-                    planText.text += "-> ";
+                    if (i != plan.actions.Count - 1)
+                        planText.text += "-> ";
+                }
             }
         }
     }
@@ -195,7 +203,7 @@ public class Agent : MonoBehaviour
             raw.SetActive(false); 
         }
 
-        if (worldState.CheckProperty(WorldStateProperty.HasSteel))
+        if (worldState.CheckProperty(WorldStateProperty.HasIron))
         {
             ingot.SetActive(true);
         }

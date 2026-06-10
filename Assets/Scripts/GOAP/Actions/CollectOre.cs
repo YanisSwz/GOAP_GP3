@@ -1,8 +1,22 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 [System.Serializable]
 public class CollectOre : Action
 {
+    [SerializeField]
+    private float miningRate = 1f;
+    private float miningTime = 0f;
+
+    public override bool Enter(ref WorldState worldState)
+    {
+        if (!base.Enter(ref worldState))
+            return false;
+
+        miningTime = Time.time;
+        return true;
+    }
+
     public override void Execute(ref WorldState worldState)
     {
         if(owner.TargetChunk == null) 
@@ -11,19 +25,21 @@ public class CollectOre : Action
             return;
         }
 
-        owner.TargetChunk.ReserveOre();
-        if (owner.TargetChunk.PickUpOre(1))
+        if (Time.time >= miningTime + miningRate)
         {
-            owner.AddOre(1);
-            List<Furnace> availableFurnaces = World.Instance.GetAvailableFurnaces(owner.OreCount);
-            if (availableFurnaces.Count > 0)
+            owner.TargetChunk.ReserveOre();
+            if (owner.TargetChunk.PickUpOre(1))
             {
-                isComplete = true;
-                ApplyEffects(ref worldState);
-            }
-            else 
-            {
-                Fail();
+                owner.AddOre(1);
+                if (owner.OreCount >= Furnace.OreCost)
+                {
+                    isComplete = true;
+                    ApplyEffects(ref worldState);
+                }
+                else
+                {
+                    Fail();
+                }
             }
         }
     }

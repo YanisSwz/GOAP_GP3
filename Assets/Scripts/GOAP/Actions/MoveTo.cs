@@ -38,6 +38,12 @@ public class MoveTo : Action
         }
     }
 
+    public override void Fail()
+    {
+        base.Fail();
+        owner.NavMeshAgent.SetDestination(owner.transform.position);
+    }
+
     public override void Interrupt() 
     {
         owner.NavMeshAgent.SetDestination(owner.transform.position);

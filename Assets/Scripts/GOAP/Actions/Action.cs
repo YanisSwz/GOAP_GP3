@@ -77,6 +77,7 @@ public class Action
     public void SetOwner(Agent _owner) { owner = _owner; }
     public virtual bool Enter(ref WorldState worldState) 
     {
+        isComplete = false;
         if (!CheckPreconditions(worldState))
         {
             Fail();
@@ -86,6 +87,6 @@ public class Action
     }
     public virtual void Execute(ref WorldState worldState) {}
     public virtual void Fail() { owner.InvalidatePlan(); }
-    public virtual void Exit() { isComplete = false; }
+    public virtual void Exit() {}
     public virtual void Interrupt() {}
 }

@@ -7,6 +7,9 @@ public class OreChunk : MonoBehaviour
     [SerializeField] private int _amount;
     public int Amount { get { return _amount; } }
 
+    [SerializeField]
+    private ParticleSystem particles;
+
     private int _reserved = 0;
 
     private void Start()
@@ -45,10 +48,13 @@ public class OreChunk : MonoBehaviour
             return false;
 
         _reserved -= amount;
+        
 
         if (_amount == 0 && _reserved == 0)
             Destroy(gameObject);
-
+        else if (particles)
+            particles.Play(); 
+        
         return true;
     }
 }

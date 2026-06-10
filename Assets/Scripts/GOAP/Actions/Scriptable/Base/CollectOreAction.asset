@@ -20,3 +20,4 @@ MonoBehaviour:
     mustNotHaveProperties: 0
     propertiesToAdd: 2
     propertiesToRemove: 0
+    miningRate: 1

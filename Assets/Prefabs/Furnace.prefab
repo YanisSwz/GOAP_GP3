@@ -371,7 +371,7 @@ MonoBehaviour:
   IronVisual: {fileID: 3679057714574777437}
   ProgressBarRoot: {fileID: 6641628328937235953}
   ProgressBar: {fileID: 3076012902275754209}
-  _craftTime: 3
+  _craftTime: 2
 --- !u!1 &3125395413060680798
 GameObject:
   m_ObjectHideFlags: 0
