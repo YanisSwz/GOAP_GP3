@@ -1,25 +1,26 @@
 using UnityEngine;
 
 [System.Serializable]
-public class MoveToOre : Action
+public class MoveToOre : MoveTo
 {
-    public override void Enter(ref WorldState worldState) 
+    protected override void PickTarget()
     {
-        // TODO: add null check if we gathered all the map's minerals
-        if (!owner.CurrentChunk)
-            owner.SetClosestChunk();
-        owner.NavMeshAgent.SetDestination(owner.CurrentChunk.transform.position);
-        owner.CurrentFurnace = null;
-    }
-    public override void Execute(ref WorldState worldState) 
-    {
-        if (owner.ReachedDestination())
+        float closest = Mathf.Infinity;
+        foreach (OreChunk chunk in World.Instance.OreChunks)
         {
-            isComplete = true;
-            owner.NavMeshAgent.SetDestination(owner.transform.position);
-            ApplyEffects(ref worldState);
+            float dist = Vector3.Distance(owner.transform.position, chunk.transform.position);
+            if (dist < closest)
+            {
+                closest = dist;
+                target = chunk.gameObject;
+                owner.TargetChunk = chunk;
+            }
         }
     }
 
-    public override void Interrupt() { }
+    public override void Fail()
+    {
+        base.Fail();
+        owner.TargetChunk = null;
+    }
 }

@@ -9,14 +9,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb50c997936ace34d966d5e837dac943, type: 3}
-  m_Name: MoveToFurnaceAction
-  m_EditorClassIdentifier: Assembly-CSharp::MoveToFurnaceAction
+  m_Script: {fileID: 11500000, guid: c68acf6815c4a364cb69f8e03d2862a3, type: 3}
+  m_Name: MoveToFullFurnaceAction
+  m_EditorClassIdentifier: Assembly-CSharp::MoveToFullFurnaceAction
   action:
-    actionName: MoveToFurnace
+    actionName: MoveToFullFurnace
     baseCost: 1
     costModifiers: []
-    mustHaveProperties: 2
-    mustNotHaveProperties: 0
+    mustHaveProperties: 0
+    mustNotHaveProperties: 2
     propertiesToAdd: 16
-    propertiesToRemove: 8
+    propertiesToRemove: 0

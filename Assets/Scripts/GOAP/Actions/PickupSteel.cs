@@ -5,10 +5,20 @@ public class PickupSteel : Action
 {
     public override void Execute(ref WorldState worldState)
     {
-        if (owner.CurrentFurnace.TryPickUp()) 
+        if (owner.TargetFurnace == null)
+        {
+            Fail();
+            return;
+        }
+
+        if (owner.TargetFurnace.TryPickUp()) 
         {
             isComplete = true;
             ApplyEffects(ref worldState);
+        }
+        else 
+        {
+            Fail();
         }
     }
 }

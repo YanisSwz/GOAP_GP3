@@ -16,7 +16,7 @@ MonoBehaviour:
     actionName: DepositSteel
     baseCost: 1
     costModifiers: []
-    mustHaveProperties: 36
+    mustHaveProperties: 68
     mustNotHaveProperties: 0
-    propertiesToAdd: 64
+    propertiesToAdd: 0
     propertiesToRemove: 4

@@ -11,6 +11,8 @@ public class Goal
     public float Weight { get { return weight; } }
 
     [SerializeField]
+    protected WorldStateProperty relevantWorldStateProperties;
+    [SerializeField]
     protected WorldStateProperty desiredWorldStateProperties;
     [SerializeField]
     protected WorldStateProperty excludedWorldStateProperties;
@@ -20,5 +22,6 @@ public class Goal
         return worldState.CheckProperty(desiredWorldStateProperties, CompareType.All) && worldState.CheckProperty(excludedWorldStateProperties, CompareType.None);
     }
 
+    public virtual bool IsRelevant(WorldState worldState) { return true; }
     public virtual void Evaluate(WorldState worldState) { }
 }

@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb50c997936ace34d966d5e837dac943, type: 3}
-  m_Name: MoveToFurnace_Gatherer
+  m_Name: MoveToAvailableFurnaceAction
   m_EditorClassIdentifier: Assembly-CSharp::MoveToFurnaceAction
   action:
-    actionName: 
+    actionName: MoveToAvailableFurnace
     baseCost: 1
     costModifiers: []
-    mustHaveProperties: 0
-    mustNotHaveProperties: 0
-    propertiesToAdd: 16
+    mustHaveProperties: 2
+    mustNotHaveProperties: 4
+    propertiesToAdd: 32
     propertiesToRemove: 0

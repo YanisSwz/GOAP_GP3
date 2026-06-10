@@ -75,8 +75,17 @@ public class Action
     }
 
     public void SetOwner(Agent _owner) { owner = _owner; }
-    public virtual void Enter(ref WorldState worldState) {}
+    public virtual bool Enter(ref WorldState worldState) 
+    {
+        if (!CheckPreconditions(worldState))
+        {
+            Fail();
+            return false;
+        }
+        return true;
+    }
     public virtual void Execute(ref WorldState worldState) {}
+    public virtual void Fail() { owner.InvalidatePlan(); }
     public virtual void Exit() { isComplete = false; }
     public virtual void Interrupt() {}
 }

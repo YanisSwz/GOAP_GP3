@@ -8,10 +8,10 @@ public enum WorldStateProperty
     HasOre = 1 << 1,
     HasSteel = 1 << 2,
     IsNearOre = 1 << 3,
-    IsNearFurnace = 1 << 4,
-    IsNearChest = 1 << 5,
-    IsChestFull = 1 << 6,
-    IsFurnaceFull = 1 << 7
+    IsNearFullFurnace = 1 << 4,
+    IsNearAvailableFurnace = 1 << 5,
+    IsNearChest = 1 << 6,
+    IsChestFull = 1 << 7
 }
 
 public enum CompareType

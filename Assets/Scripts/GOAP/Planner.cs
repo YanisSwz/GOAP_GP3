@@ -1,6 +1,21 @@
 using System.Collections.Generic;
-using System.Numerics;
 using UnityEngine;
+
+public class Node
+{
+    public Node(Node _parent, WorldState _worldState, Action _action, float _cost)
+    {
+        parent = _parent;
+        worldState = _worldState;
+        action = _action;
+        cost = _cost;
+    }
+
+    public Node parent;
+    public WorldState worldState;
+    public Action action;
+    public float cost;
+}
 
 public class Plan
 {
@@ -52,21 +67,6 @@ public class Plan
     }
 }
 
-public class Node
-{
-    public Node(Node _parent, WorldState _worldState, Action _action, float _cost)
-    {
-        parent = _parent;
-        worldState = _worldState;
-        action = _action;
-        cost = _cost;
-    }
-
-    public Node parent;
-    public WorldState worldState;
-    public Action action;
-    public float cost;
-}
 
 [System.Serializable]
 public class Planner

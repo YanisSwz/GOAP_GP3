@@ -18,5 +18,5 @@ MonoBehaviour:
     costModifiers: []
     mustHaveProperties: 4
     mustNotHaveProperties: 2
-    propertiesToAdd: 32
-    propertiesToRemove: 16
+    propertiesToAdd: 64
+    propertiesToRemove: 0

@@ -70,10 +70,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   text: {fileID: 0}
   planText: {fileID: 0}
+  raw: {fileID: 0}
+  ingot: {fileID: 0}
   worldState:
     properties: 0
   goals:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: ac3ade6b414d5e943b3e4d55edb4008d, type: 2}
+  - {fileID: 11400000, guid: ca066a7425200b6469711ee2b4729e4a, type: 2}
+  - {fileID: 11400000, guid: f602219d58402384ba789c7ee609a363, type: 2}
   actions:
   - {fileID: 11400000, guid: 9e99014a956be9d4292a37a3cf1cf142, type: 2}
   - {fileID: 11400000, guid: f364abf37fe9fb24cbb4c069f9db657b, type: 2}
@@ -82,7 +86,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d66742ed5222493418cdceb253d3fb40, type: 2}
   - {fileID: 11400000, guid: 2261f78c6856de64ab1ec75d303f2cc4, type: 2}
   - {fileID: 11400000, guid: 6c956262c97b422418c45d429cf16a0c, type: 2}
+  - {fileID: 11400000, guid: c2232f5ccc650084dbebe52ef9b5ad7e, type: 2}
   currentGoal:
+    goalName: 
     weight: 0
     desiredWorldStateProperties: 0
     excludedWorldStateProperties: 0
@@ -343,8 +349,8 @@ Transform:
   m_GameObject: {fileID: 6383317192812070657}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.683, z: 0.236}
-  m_LocalScale: {x: 0.8, y: 0.3, z: 0.5}
+  m_LocalPosition: {x: 0, y: 0.683, z: 0.542}
+  m_LocalScale: {x: 0.290144, y: 0.168678, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5203873662174139319}

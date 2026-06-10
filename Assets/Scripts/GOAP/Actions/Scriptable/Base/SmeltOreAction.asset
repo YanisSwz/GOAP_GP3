@@ -16,7 +16,7 @@ MonoBehaviour:
     actionName: SmeltOre
     baseCost: 1
     costModifiers: []
-    mustHaveProperties: 18
+    mustHaveProperties: 34
     mustNotHaveProperties: 0
-    propertiesToAdd: 128
+    propertiesToAdd: 0
     propertiesToRemove: 2

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
@@ -5,6 +6,7 @@ public class CraftIron : Goal
 {
     public override void Evaluate(WorldState worldState)
     {
-        weight = worldState.CheckProperty(WorldStateProperty.HasOre) ? 1f : 0f;
+        List<Furnace> availableFurnaces = World.Instance.GetAvailableFurnaces(Furnace.OreCost);
+        weight = (worldState.CheckProperty(WorldStateProperty.HasOre) && availableFurnaces.Count > 0) ? 2f : 0f;
     }
 }

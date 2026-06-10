@@ -16,6 +16,7 @@ public class Furnace : MonoBehaviour
 
     private float _craftTimer = 0.0f;
     private bool _isCrafting = false;
+    public bool IsFull() { return _barCrafted > 0; }
 
     private void Start()
     {

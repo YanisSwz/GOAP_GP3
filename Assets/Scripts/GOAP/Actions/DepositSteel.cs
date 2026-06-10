@@ -1,14 +1,10 @@
-using UnityEngine;
-using static UnityEngine.UI.GridLayoutGroup;
-
 [System.Serializable]
 public class DepositSteel : Action
 {
-    public override void Enter(ref WorldState worldState)
+    public override void Execute(ref WorldState worldState)
     {
-        owner.CurrentChest.DepositIron();
+        owner.TargetChest.DepositIron();
         isComplete = true;
-        //ApplyEffects(ref worldState);
-        worldState.SetProperty(WorldStateProperty.HasSteel, false);
+        ApplyEffects(ref worldState);
     }
 }

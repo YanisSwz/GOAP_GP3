@@ -8,19 +8,16 @@ using UnityEditor.SceneManagement;
 [RequireComponent(typeof(NavMeshAgent))]
 public class Agent : MonoBehaviour
 {
-    protected NavMeshAgent _navMeshAgent;
-    public NavMeshAgent NavMeshAgent { get { return _navMeshAgent; } }
-
-    private OreChunk currentChunk = null;
-    public OreChunk CurrentChunk { get { return currentChunk; } set { currentChunk = value; } }
-
-    private Furnace currentFurnace = null;
-    public Furnace CurrentFurnace { get { return currentFurnace; } set { currentFurnace = value; } }
-
-    private Chest currentChest = null;
-    public Chest CurrentChest { get { return currentChest; } set { currentChest = value; } }
-
+    protected NavMeshAgent navMeshAgent;
+    private OreChunk targetChunk = null;
+    private Furnace targetFurnace = null;
+    private Chest targetChest = null;
     private int oreCount = 0;
+
+    public NavMeshAgent NavMeshAgent { get { return navMeshAgent; } }
+    public OreChunk TargetChunk { get { return targetChunk; } set { targetChunk = value; } }
+    public Furnace TargetFurnace { get { return targetFurnace; } set { targetFurnace = value; } }
+    public Chest TargetChest { get { return targetChest; } set { targetChest = value; } }
     public int OreCount { get { return oreCount; } }
     public void AddOre(int amount) 
     {
@@ -39,6 +36,9 @@ public class Agent : MonoBehaviour
     [SerializeField]
     private Planner planner;
     [SerializeField]
+    private float worldStateUpdateRate = 0.5f;
+    private float worldStateUpdateTime = 0f;
+    [SerializeField]
     private WorldState worldState;
     [SerializeField]
     private List<ScriptableGoal> goals;
@@ -53,7 +53,7 @@ public class Agent : MonoBehaviour
 
     protected virtual void Awake()
     {
-        _navMeshAgent = GetComponent<NavMeshAgent>();
+        navMeshAgent = GetComponent<NavMeshAgent>();
 
         List<ScriptableGoal> goalsCopy = new List<ScriptableGoal>(goals);
         foreach (ScriptableGoal goal in goalsCopy)
@@ -76,10 +76,7 @@ public class Agent : MonoBehaviour
 
     protected virtual void Start()
     {
-        UpdateGoals();
-        stopwatch = Stopwatch.StartNew();
-        plan = planner.BuildPlan(worldState, availableActions, currentGoal);
-        stopwatch.Stop();
+        BuildPlan();
     }
 
     protected virtual void UpdateGoals()
@@ -88,6 +85,9 @@ public class Agent : MonoBehaviour
         foreach(ScriptableGoal scriptableGoal in goals) 
         {
             Goal goal = scriptableGoal.GetGoal();
+            if (!goal.IsRelevant(worldState))
+                continue;
+
             goal.Evaluate(worldState);
             if(goal.Weight > bestWeight) 
             {
@@ -97,64 +97,35 @@ public class Agent : MonoBehaviour
         }
     }
 
-    protected virtual void UpdateWorldState() 
+    private void UpdateWorldState() 
     {
-        
-    }
+        if (targetChunk == null || Vector3.Distance(transform.position, targetChunk.transform.position) > 0.5f)
+            worldState.SetProperty(WorldStateProperty.IsNearOre, false);
 
-    public void SetClosestChunk() 
-    {
-        float closest = Mathf.Infinity;
-        foreach (OreChunk chunk in World.Instance.OreChunks)
+        if (targetChest == null || Vector3.Distance(transform.position, targetChest.transform.position) > 0.5f)
+            worldState.SetProperty(WorldStateProperty.IsNearChest, false);
+
+        if (targetFurnace == null)
         {
-            float dist = Vector3.Distance(transform.position, chunk.transform.position);
-            if (dist < closest)
-            {
-                closest = dist;
-                currentChunk = chunk;
-            }
+            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, false);
+            worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, false);
         }
-    }
-
-    protected virtual void SetClosestChest()
-    {
-        float closest = Mathf.Infinity;
-        foreach (Chest chest in World.Instance.Chests)
+        else if (targetFurnace.IsFull() && worldState.CheckProperty(WorldStateProperty.IsNearFullFurnace, CompareType.None))
         {
-            float dist = Vector3.Distance(transform.position, chest.transform.position);
-            if (dist < closest)
-            {
-                closest = dist;
-                currentChest = chest;
-            }
+            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, true);
         }
-    }
-
-    protected virtual void SetClosestFurnace()
-    {
-        float closest = Mathf.Infinity;
-        foreach (Furnace furnace in World.Instance.Furnaces)
+        else if (!targetFurnace.IsFull() && worldState.CheckProperty(WorldStateProperty.IsNearFullFurnace))
         {
-            float dist = Vector3.Distance(transform.position, furnace.transform.position);
-            if (dist < closest && furnace.CanCraft(oreCount))
-            {
-                closest = dist;
-                currentFurnace = furnace;
-            }
+            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, false);
+            worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, true);
         }
-    }
+        else if (Vector3.Distance(transform.position, targetFurnace.transform.position) > 0.5f)
+        {
+            targetFurnace = null;
+            worldState.SetProperty(WorldStateProperty.IsNearFullFurnace, false);
+            worldState.SetProperty(WorldStateProperty.IsNearAvailableFurnace, false);
+        }
 
-    private void UpdatePerception() 
-    {
-        // TODO: fix when destroyed, leads to long range pickup
-        if (currentChunk == null)
-            SetClosestChunk();
-
-        if (currentFurnace == null)
-            SetClosestFurnace();
-
-        if (currentChest == null)
-            SetClosestChest();
     }
 
     private void PrintPlan()
@@ -178,12 +149,18 @@ public class Agent : MonoBehaviour
         }
     }
 
-    public void InvalidatePlan() 
+    public void BuildPlan() 
     {
+        UpdateWorldState();
         UpdateGoals();
         stopwatch = Stopwatch.StartNew();
         plan = planner.BuildPlan(worldState, availableActions, currentGoal);
         stopwatch.Stop();
+    }
+
+    public void InvalidatePlan() 
+    {
+        BuildPlan();
     }
 
     private void UpdatePlan() 
@@ -195,17 +172,18 @@ public class Agent : MonoBehaviour
         }
         else if (plan == null || plan.IsComplete)
         {
-            UpdateGoals();
-            stopwatch = Stopwatch.StartNew();
-            plan = planner.BuildPlan(worldState, availableActions, currentGoal);
-            stopwatch.Stop();
+            BuildPlan();
         }
     }
 
     protected virtual void Update()
     {
-        UpdatePerception();
-        UpdateGoals();
+        if (Time.time >= worldStateUpdateTime + worldStateUpdateRate)
+        {
+            UpdateWorldState();
+            worldStateUpdateTime = Time.time;
+        }
+
         UpdatePlan();
 
         if (worldState.CheckProperty(WorldStateProperty.HasOre)) 
@@ -227,5 +205,5 @@ public class Agent : MonoBehaviour
         }
     }
 
-    public bool ReachedDestination() { return _navMeshAgent.remainingDistance - _navMeshAgent.stoppingDistance <= 0f; }
+    public bool ReachedDestination() { return navMeshAgent.remainingDistance - navMeshAgent.stoppingDistance <= 0f; }
 }

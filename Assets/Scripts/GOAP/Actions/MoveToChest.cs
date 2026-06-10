@@ -1,22 +1,26 @@
 using UnityEngine;
 
 [System.Serializable]
-public class MoveToChest : Action
+public class MoveToChest : MoveTo
 {
-    public override void Enter(ref WorldState worldState) 
+    protected override void PickTarget()
     {
-        owner.NavMeshAgent.SetDestination(owner.CurrentChest.transform.position);
-        owner.CurrentFurnace = null;
-    }
-    public override void Execute(ref WorldState worldState)
-    {
-        if (owner.ReachedDestination())
+        float closest = Mathf.Infinity;
+        foreach (Chest chest in World.Instance.Chests)
         {
-            isComplete = true;
-            owner.NavMeshAgent.SetDestination(owner.transform.position);
-            ApplyEffects(ref worldState);
+            float dist = Vector3.Distance(owner.transform.position, chest.transform.position);
+            if (dist < closest)
+            {
+                closest = dist;
+                target = chest.gameObject;
+                owner.TargetChest = chest;
+            }
         }
     }
 
-    public override void Interrupt() { }
+    public override void Fail()
+    {
+        base.Fail();
+        owner.TargetChest = null;
+    }
 }

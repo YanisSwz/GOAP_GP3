@@ -1,0 +1,45 @@
+using UnityEngine;
+
+[System.Serializable]
+public class MoveTo : Action
+{
+    protected GameObject target = null;
+
+    protected virtual void PickTarget() { }
+
+    public override bool Enter(ref WorldState worldState) 
+    {
+        if (!base.Enter(ref worldState))
+            return false;
+
+        PickTarget();
+        if (target == null)
+        {
+            Fail();
+            return false;
+        }
+        owner.NavMeshAgent.SetDestination(target.transform.position);
+        return true;
+    }
+
+    public override void Execute(ref WorldState worldState) 
+    {
+        if(target == null) 
+        {
+            Fail();
+            return;
+        }
+        
+        if (owner.ReachedDestination())
+        {
+            isComplete = true;
+            owner.NavMeshAgent.SetDestination(owner.transform.position);
+            ApplyEffects(ref worldState);
+        }
+    }
+
+    public override void Interrupt() 
+    {
+        owner.NavMeshAgent.SetDestination(owner.transform.position);
+    }
+}
