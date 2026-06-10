@@ -16,5 +16,5 @@ MonoBehaviour:
     goalName: CraftIron
     weight: 0
     relevantWorldStateProperties: 0
-    desiredWorldStateProperties: 4
+    desiredWorldStateProperties: 0
     excludedWorldStateProperties: 2

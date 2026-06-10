@@ -15,6 +15,6 @@ MonoBehaviour:
   goal:
     goalName: DepositToChest
     weight: 0
-    relevantWorldStateProperties: 4
-    desiredWorldStateProperties: 0
+    relevantWorldStateProperties: 0
+    desiredWorldStateProperties: 64
     excludedWorldStateProperties: 4
