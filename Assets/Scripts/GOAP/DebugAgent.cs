@@ -21,7 +21,7 @@ public class DebugAgent : MonoBehaviour
     {
         Stopwatch stopWatch = new Stopwatch();
         stopWatch.Start();
-        Plan plan = planner.BuildPlan(worldState, actions, goals[0]);
+        Plan plan = planner.BuildPlanForward(worldState, actions, goals[0]);
         stopWatch.Stop();
 
         if (plan != null)

@@ -1,20 +1,20 @@
 # GOAP
 This is a school project aiming to implement a Goal-Oriented Action Planning AI.
 
-![Overview](./Screens/Screen2.png?raw=true)
+![Overview](./Visuals/Screen2.png?raw=true)
 
 ## ℹ️ Practical informations
 
 
 ## ⌨️ Controls
-
+| Key | Action |
+| :---: | :---: |
+| Select Agent | left click |
 
 ## 🖼️ Gallery
 
-![Overview](./Screens/Screen1.png?raw=true)
-![Overview](./Screens/Screen2.png?raw=true)
-![Overview](./Screens/Screen3.png?raw=true)
-![Overview](./Screens/Screen4.png?raw=true)
+![Overview](./Visuals/Screen1.png?raw=true)
+![Overview](./Visuals/Screen2.png?raw=true)
 
 ## 📚 References
 

@@ -5,6 +5,12 @@ using System.Diagnostics;
 using TMPro;
 using UnityEditor.SceneManagement;
 
+public enum PlanningType 
+{
+    Forward = 1,
+    Backward = 2
+}
+
 [RequireComponent(typeof(NavMeshAgent))]
 public class Agent : MonoBehaviour
 {
@@ -25,16 +31,14 @@ public class Agent : MonoBehaviour
     }
 
     [SerializeField]
-    private TextMeshProUGUI text;
-    [SerializeField]
-    private TextMeshProUGUI planText;
-    [SerializeField]
     private GameObject raw;
     [SerializeField]
     private GameObject ingot;
 
     [SerializeField]
     private Planner planner;
+    [SerializeField]
+    private PlanningType planningType = PlanningType.Forward;
     [SerializeField]
     private float worldStateUpdateRate = 0.5f;
     private float worldStateUpdateTime = 0f;
@@ -48,8 +52,11 @@ public class Agent : MonoBehaviour
     public Goal currentGoal = null;
     private List<Action> availableActions = new List<Action>();
     private Plan plan;
+    public Plan Plan { get { return plan; } }
 
     private Stopwatch stopwatch;
+    private double planCreationTime = 0f;
+    public double PlanCreationTime { get { return planCreationTime; } }
 
     protected virtual void Awake()
     {
@@ -129,41 +136,22 @@ public class Agent : MonoBehaviour
 
     }
 
-    private void PrintPlan()
-    {
-        if (text)
-            text.text = currentGoal.Name + "\n" + stopwatch.Elapsed.TotalMilliseconds.ToString("f3") + "ms";
-
-        if (planText)
-        {
-            planText.text = "";
-            if (plan == null)
-            {
-                planText.text = "No plan";
-            }
-            else
-            {
-                for (int i = 0; i < plan.actions.Count; ++i)
-                {
-                    if (plan.actions[i] == plan.currentAction)
-                        planText.text += "<u><b>" + plan.actions[i].Name + "</b></u>";
-                    else
-                        planText.text += plan.actions[i].Name;
-
-                    if (i != plan.actions.Count - 1)
-                        planText.text += "-> ";
-                }
-            }
-        }
-    }
-
     public void BuildPlan() 
     {
         UpdateWorldState();
         UpdateGoals();
         stopwatch = Stopwatch.StartNew();
-        plan = planner.BuildPlan(worldState, availableActions, currentGoal);
+        switch (planningType) 
+        {
+            case PlanningType.Backward:
+                plan = planner.BuildPlanBackward(worldState, availableActions, currentGoal);
+                break;
+             case PlanningType.Forward:
+                plan = planner.BuildPlanForward(worldState, availableActions, currentGoal); 
+                break;
+        }
         stopwatch.Stop();
+        planCreationTime = stopwatch.Elapsed.TotalMilliseconds;
     }
 
     public void InvalidatePlan() 
@@ -176,7 +164,6 @@ public class Agent : MonoBehaviour
         if (plan != null && !plan.IsComplete)
         {
             plan.Execute(ref worldState);
-            PrintPlan();
         }
         else if (plan == null || plan.IsComplete)
         {

@@ -94,7 +94,33 @@ public class Planner
         return leaves;
     }
 
-    public Plan BuildPlan(WorldState worldState, List<Action> availableActions, Goal goal)
+    private List<Node> BuildPlanGraphBackward(Node child, List<Node> roots, List<Action> availableActions, WorldState initialWorldState)
+    {
+        foreach (Action action in availableActions)
+        {
+            if(!action.PartiallySatisfies(child.worldState))
+                continue;
+
+            WorldState regressedWorldState = action.RegressEffects(child.worldState);
+            if (!action.CheckPreconditions(regressedWorldState))
+                continue;
+
+            Node node = new Node(child, regressedWorldState, action, child.cost + action.GetCost(regressedWorldState));
+            if(regressedWorldState.CheckProperty(initialWorldState.Properties, CompareType.Exact)) 
+            {
+                roots.Add(node);
+            }
+            else 
+            {
+                List<Action> actionsSubset = new List<Action>(availableActions);
+                actionsSubset.Remove(action);
+                BuildPlanGraphBackward(node, roots, actionsSubset, initialWorldState);
+            }
+        }
+        return roots;
+    }
+
+    public Plan BuildPlanForward(WorldState worldState, List<Action> availableActions, Goal goal)
     {
         if (goal.GoalAchieved(worldState))
             return null;
@@ -121,7 +147,7 @@ public class Planner
         }
 
         Node node = planGraph[bestPlan];
-        float cost = planGraph[0].cost;
+        float cost = planGraph[bestPlan].cost;
         List<Action> plan = new List<Action>();
         while (node.parent != null)
         {
@@ -129,6 +155,43 @@ public class Planner
             node = node.parent;
         }
         plan.Reverse();
+        return new Plan(plan, cost);
+    }
+
+    public Plan BuildPlanBackward(WorldState initialWorldState, List<Action> availableActions, Goal goal) 
+    {
+        if (goal.GoalAchieved(initialWorldState))
+            return null;
+
+        List<Node> planGraph = new List<Node>();
+        Node start = new Node(null, goal.GetWorldState(), null, 0);
+
+        planGraph = BuildPlanGraphBackward(start, planGraph, availableActions, initialWorldState);
+        if (planGraph.Count == 0)
+        {
+            Debug.LogWarning("Failed to create plan");
+            return null;
+        }
+
+        float bestPlanValue = Mathf.Infinity;
+        int bestPlan = -1;
+        for (int i = 0; i < planGraph.Count; ++i)
+        {
+            if (planGraph[i].cost < bestPlanValue)
+            {
+                bestPlanValue = planGraph[i].cost;
+                bestPlan = i;
+            }
+        }
+
+        Node node = planGraph[bestPlan];
+        float cost = planGraph[bestPlan].cost;
+        List<Action> plan = new List<Action>();
+        while (node.parent != null)
+        {
+            plan.Add(node.action);
+            node = node.parent;
+        }
         return new Plan(plan, cost);
     }
 }

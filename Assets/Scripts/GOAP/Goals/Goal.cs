@@ -19,6 +19,11 @@ public class Goal
     [SerializeField]
     protected WorldStateProperty excludedWorldStateProperties;
 
+    public WorldState GetWorldState() 
+    {
+        return new WorldState(desiredWorldStateProperties);
+    }
+
     public bool GoalAchieved(WorldState worldState) 
     {
         return worldState.CheckProperty(desiredWorldStateProperties, CompareType.All) && worldState.CheckProperty(excludedWorldStateProperties, CompareType.None);

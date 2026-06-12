@@ -46,11 +46,29 @@ public class Action
         return worldState.CheckProperty(mustHaveProperties, CompareType.All) && worldState.CheckProperty(mustNotHaveProperties, CompareType.None);
     }
 
+    public bool PartiallySatisfies(WorldState worldState) 
+    {
+        bool addedProperties = worldState.CheckProperty(propertiesToAdd, CompareType.Any);
+        if (propertiesToAdd == WorldStateProperty.None)
+            addedProperties = true;
+        bool removedProperties = worldState.CheckProperty(propertiesToRemove, CompareType.None);
+        return addedProperties && removedProperties;
+    }
+
     public WorldState ApplyEffects(WorldState worldState) 
     {
         WorldState newWorldState = new WorldState(worldState);
         newWorldState.SetProperty(propertiesToAdd, true);
         newWorldState.SetProperty(propertiesToRemove, false);
+
+        return newWorldState;
+    }
+
+    public WorldState RegressEffects(WorldState worldState) 
+    {
+        WorldState newWorldState = new WorldState(worldState);
+        newWorldState.SetProperty(propertiesToAdd, false);
+        newWorldState.SetProperty(propertiesToRemove, true);
 
         return newWorldState;
     }

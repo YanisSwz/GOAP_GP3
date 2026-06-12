@@ -29,6 +29,11 @@ public class WorldState
         properties = other.properties;
     }
 
+    public WorldState(WorldStateProperty _properties) 
+    {
+        properties = _properties;
+    }
+
     [SerializeField]
     private WorldStateProperty properties = WorldStateProperty.None;
     public WorldStateProperty Properties { get { return properties; } }
