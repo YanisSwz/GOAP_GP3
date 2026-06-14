@@ -15,7 +15,10 @@ MonoBehaviour:
   goal:
     goalName: GetIron
     weight: 0
-    maxWeight: 1
-    relevantWorldStateProperties: 0
-    desiredWorldStateProperties: 4
-    excludedWorldStateProperties: 0
+    priority: 3
+    relevantWorldProperties:
+      properties: 0
+    desiredWorldProperties:
+      properties: 4
+    excludedWorldProperties:
+      properties: 0

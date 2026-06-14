@@ -69,28 +69,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da28432f30d500e42ba12126f57243a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: {fileID: 0}
-  planText: {fileID: 0}
   raw: {fileID: 6826316896192158970}
   ingot: {fileID: 5333582050565745619}
   worldStateUpdateRate: 0.5
-  worldState:
-    properties: 0
+  planUpdateRate: 0.05
+  planningType: 1
   goals:
   - {fileID: 11400000, guid: ac3ade6b414d5e943b3e4d55edb4008d, type: 2}
   - {fileID: 11400000, guid: f602219d58402384ba789c7ee609a363, type: 2}
+  - {fileID: 11400000, guid: bccd17efafbba254fa6eec47905dc236, type: 2}
   actions:
   - {fileID: 11400000, guid: 9e99014a956be9d4292a37a3cf1cf142, type: 2}
   - {fileID: 11400000, guid: f364abf37fe9fb24cbb4c069f9db657b, type: 2}
   - {fileID: 11400000, guid: 26bd2b1f89f43594aadd4a159dd80533, type: 2}
   - {fileID: 11400000, guid: 5279e857fddd411498cdc741a5910359, type: 2}
-  currentGoal:
-    goalName: 
-    weight: 0
-    maxWeight: 0
-    relevantWorldStateProperties: 0
-    desiredWorldStateProperties: 0
-    excludedWorldStateProperties: 0
 --- !u!136 &3909051538683044995
 CapsuleCollider:
   m_ObjectHideFlags: 0

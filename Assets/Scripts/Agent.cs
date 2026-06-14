@@ -2,8 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Diagnostics;
-using TMPro;
-using UnityEditor.SceneManagement;
 
 public enum PlanningType 
 {
@@ -30,26 +28,29 @@ public class Agent : MonoBehaviour
         oreCount += amount;
     }
 
+    [Header("Visuals")]
     [SerializeField]
     private GameObject raw;
     [SerializeField]
     private GameObject ingot;
 
-    [SerializeField]
-    private Planner planner;
-    [SerializeField]
-    private PlanningType planningType = PlanningType.Forward;
+    [Header("GOAP")]
     [SerializeField]
     private float worldStateUpdateRate = 0.5f;
     private float worldStateUpdateTime = 0f;
     [SerializeField]
-    private WorldState worldState;
+    private PlanningType planningType = PlanningType.Forward;
+    public PlanningType PlannintingType { get { return planningType; } }
     [SerializeField]
     private List<ScriptableGoal> goals;
     [SerializeField]
     private List<ScriptableAction> actions = new List<ScriptableAction>();
 
-    public Goal currentGoal = null;
+
+    private WorldProperty worldState = new WorldProperty();
+    private Planner planner = new Planner();
+    private Goal currentGoal = null;
+    public Goal CurrentGoal { get { return currentGoal; } }
     private List<Action> availableActions = new List<Action>();
     private Plan plan;
     public Plan Plan { get { return plan; } }
@@ -58,7 +59,7 @@ public class Agent : MonoBehaviour
     private double planCreationTime = 0f;
     public double PlanCreationTime { get { return planCreationTime; } }
 
-    protected virtual void Awake()
+    private void Awake()
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
 
@@ -80,13 +81,12 @@ public class Agent : MonoBehaviour
             instance.GetAction().SetOwner(this);
         }
     }
-
-    protected virtual void Start()
+    private void Start()
     {
         BuildPlan();
     }
 
-    protected virtual void UpdateGoals()
+    private void UpdateGoals()
     {
         float bestWeight = -1f;
         foreach(ScriptableGoal scriptableGoal in goals) 
@@ -171,23 +171,15 @@ public class Agent : MonoBehaviour
         }
     }
 
-    protected virtual void Update()
+    private void UpdateVisuals() 
     {
-        if (Time.time >= worldStateUpdateTime + worldStateUpdateRate)
-        {
-            UpdateWorldState();
-            worldStateUpdateTime = Time.time;
-        }
-
-        UpdatePlan();
-
-        if (worldState.CheckProperty(WorldStateProperty.HasOre)) 
+        if (worldState.CheckProperty(WorldStateProperty.HasOre))
         {
             raw.SetActive(true);
         }
-        else 
-        { 
-            raw.SetActive(false); 
+        else
+        {
+            raw.SetActive(false);
         }
 
         if (worldState.CheckProperty(WorldStateProperty.HasIron))
@@ -198,6 +190,19 @@ public class Agent : MonoBehaviour
         {
             ingot.SetActive(false);
         }
+    }
+
+    private void Update()
+    {
+        if (Time.time >= worldStateUpdateTime + worldStateUpdateRate)
+        {
+            UpdateWorldState();
+            worldStateUpdateTime = Time.time;
+        }
+
+        UpdatePlan();
+
+        UpdateVisuals();
     }
 
     public bool ReachedDestination() { return navMeshAgent.remainingDistance - navMeshAgent.stoppingDistance <= 0f; }

@@ -1,5 +1,3 @@
-using System.Diagnostics;
-using System.Numerics;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,7 +23,7 @@ public class Player : MonoBehaviour
     private void PrintPlan()
     {
         if (text)
-            text.text = focusedAgent.currentGoal.Name + "\n" + focusedAgent.PlanCreationTime.ToString("f3") + "ms";
+            text.text = focusedAgent.PlannintingType.ToString() + "\n" + focusedAgent.CurrentGoal.Name + "\n" + focusedAgent.PlanCreationTime.ToString("f3") + "ms";
 
         if (planText)
         {
@@ -53,7 +51,7 @@ public class Player : MonoBehaviour
 
     private void SelectAgent() 
     {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
         RaycastHit raycastInfo;
         if (Physics.Raycast(ray, out raycastInfo, Mathf.Infinity))
         {

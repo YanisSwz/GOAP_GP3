@@ -7,7 +7,7 @@ public class MoveTo : Action
 
     protected virtual void PickTarget() { }
 
-    public override bool Enter(ref WorldState worldState) 
+    public override bool Enter(ref WorldProperty worldState) 
     {
         if (!base.Enter(ref worldState))
             return false;
@@ -22,7 +22,7 @@ public class MoveTo : Action
         return true;
     }
 
-    public override void Execute(ref WorldState worldState) 
+    public override void Execute(ref WorldProperty worldState) 
     {
         if(target == null) 
         {

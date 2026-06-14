@@ -4,9 +4,11 @@ using UnityEngine;
 [System.Serializable]
 public class CraftIron : Goal
 {
-    public override void Evaluate(WorldState worldState)
+    public CraftIron(CraftIron goal) : base(goal) { }
+
+    public override void Evaluate(WorldProperty worldState)
     {
         List<Furnace> availableFurnaces = World.Instance.GetAvailableFurnaces(Furnace.OreCost);
-        weight = (worldState.CheckProperty(WorldStateProperty.HasOre) && availableFurnaces.Count > 0) ? maxWeight : 0f;
+        weight = (worldState.CheckProperty(WorldStateProperty.HasOre) && availableFurnaces.Count > 0) ? (int)priority : (int)GoalPriority.None;
     }
 }

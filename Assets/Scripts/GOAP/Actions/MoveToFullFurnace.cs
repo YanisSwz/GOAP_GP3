@@ -20,7 +20,7 @@ public class MoveToFullFurnace : MoveTo
         }
     }
 
-    public override void Execute(ref WorldState worldState)
+    public override void Execute(ref WorldProperty worldState)
     {
         if (owner.TargetFurnace == null || !owner.TargetFurnace.HasIron())
         {

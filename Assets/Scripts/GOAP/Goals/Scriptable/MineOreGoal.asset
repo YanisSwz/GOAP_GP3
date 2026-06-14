@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MineOreGoal
   goal:
     goalName: MineOre
-    weight: 0
-    maxWeight: 1
-    relevantWorldStateProperties: 0
-    desiredWorldStateProperties: 2
-    excludedWorldStateProperties: 0
+    priority: 2
+    relevantWorldProperties:
+      properties: 0
+    desiredWorldProperties:
+      properties: 2
+    excludedWorldProperties:
+      properties: 0

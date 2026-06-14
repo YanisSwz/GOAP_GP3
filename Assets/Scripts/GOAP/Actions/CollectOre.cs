@@ -8,7 +8,7 @@ public class CollectOre : Action
     private float miningRate = 1f;
     private float miningTime = 0f;
 
-    public override bool Enter(ref WorldState worldState)
+    public override bool Enter(ref WorldProperty worldState)
     {
         if (!base.Enter(ref worldState))
             return false;
@@ -17,7 +17,7 @@ public class CollectOre : Action
         return true;
     }
 
-    public override void Execute(ref WorldState worldState)
+    public override void Execute(ref WorldProperty worldState)
     {
         if(owner.TargetChunk == null) 
         {

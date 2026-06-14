@@ -71,15 +71,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   raw: {fileID: 6826316896192158970}
   ingot: {fileID: 5333582050565745619}
-  planningType: 1
   worldStateUpdateRate: 0.5
-  worldState:
-    properties: 0
+  planUpdateRate: 0.1
+  planningType: 1
   goals:
   - {fileID: 11400000, guid: ac3ade6b414d5e943b3e4d55edb4008d, type: 2}
   - {fileID: 11400000, guid: ca066a7425200b6469711ee2b4729e4a, type: 2}
   - {fileID: 11400000, guid: f602219d58402384ba789c7ee609a363, type: 2}
   - {fileID: 11400000, guid: 9b5da5a1dbae96e4bb6eb886058b547e, type: 2}
+  - {fileID: 11400000, guid: bccd17efafbba254fa6eec47905dc236, type: 2}
   actions:
   - {fileID: 11400000, guid: 9e99014a956be9d4292a37a3cf1cf142, type: 2}
   - {fileID: 11400000, guid: f364abf37fe9fb24cbb4c069f9db657b, type: 2}
@@ -89,13 +89,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2261f78c6856de64ab1ec75d303f2cc4, type: 2}
   - {fileID: 11400000, guid: 6c956262c97b422418c45d429cf16a0c, type: 2}
   - {fileID: 11400000, guid: c2232f5ccc650084dbebe52ef9b5ad7e, type: 2}
-  currentGoal:
-    goalName: 
-    weight: 0
-    maxWeight: 0
-    relevantWorldStateProperties: 0
-    desiredWorldStateProperties: 0
-    excludedWorldStateProperties: 0
 --- !u!136 &2146257083828263107
 CapsuleCollider:
   m_ObjectHideFlags: 0

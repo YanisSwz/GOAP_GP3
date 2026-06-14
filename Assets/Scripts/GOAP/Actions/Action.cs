@@ -34,6 +34,7 @@ public class Action
     protected WorldStateProperty mustHaveProperties;
     [SerializeField]
     protected WorldStateProperty mustNotHaveProperties;
+    public WorldStateProperty MustNotHaveProperties { get { return mustNotHaveProperties; }}
 
     [Header("--- Effects ---")]
     [SerializeField]
@@ -41,51 +42,59 @@ public class Action
     [SerializeField]
     protected WorldStateProperty propertiesToRemove;
 
-    public bool CheckPreconditions(WorldState worldState) 
+    public bool CheckPreconditions(WorldProperty worldState)
     {
         return worldState.CheckProperty(mustHaveProperties, CompareType.All) && worldState.CheckProperty(mustNotHaveProperties, CompareType.None);
     }
 
-    public bool PartiallySatisfies(WorldState worldState) 
+    public bool CheckPreconditions(Goal goal)
     {
-        bool addedProperties = worldState.CheckProperty(propertiesToAdd, CompareType.Any);
-        if (propertiesToAdd == WorldStateProperty.None)
-            addedProperties = true;
-        bool removedProperties = worldState.CheckProperty(propertiesToRemove, CompareType.None);
-        return addedProperties && removedProperties;
+        bool mustHave = goal.ExcludedProperties.CheckProperty(mustHaveProperties, CompareType.None);
+        bool mustNotHave = goal.DesiredProperties.CheckProperty(mustNotHaveProperties, CompareType.None);
+
+        return mustHave && mustNotHave;
     }
 
-    public WorldState ApplyEffects(WorldState worldState) 
+    public bool PartiallySatisfies(Goal goal)
     {
-        WorldState newWorldState = new WorldState(worldState);
+        bool addedProperties = goal.DesiredProperties.CheckProperty(propertiesToAdd, CompareType.Any);
+        bool removedProperties = goal.ExcludedProperties.CheckProperty(propertiesToRemove, CompareType.Any);
+
+        return addedProperties || removedProperties;
+    }
+
+    public WorldProperty ApplyEffects(WorldProperty worldState)
+    {
+        WorldProperty newWorldState = new WorldProperty(worldState);
         newWorldState.SetProperty(propertiesToAdd, true);
         newWorldState.SetProperty(propertiesToRemove, false);
 
         return newWorldState;
     }
 
-    public WorldState RegressEffects(WorldState worldState) 
+    public Goal RegressEffects(Goal goal)
     {
-        WorldState newWorldState = new WorldState(worldState);
-        newWorldState.SetProperty(propertiesToAdd, false);
-        newWorldState.SetProperty(propertiesToRemove, true);
-
-        return newWorldState;
+        Goal newGoal = new Goal(goal);
+        newGoal.DesiredProperties.SetProperty(propertiesToAdd, false);
+        newGoal.ExcludedProperties.SetProperty(propertiesToRemove, false);
+        newGoal.DesiredProperties.SetProperty(mustHaveProperties, true);
+        
+        return newGoal;
     }
 
-    public void ApplyEffects(ref WorldState worldState)
+    public void ApplyEffects(ref WorldProperty worldState)
     {
         worldState.SetProperty(propertiesToAdd, true);
         worldState.SetProperty(propertiesToRemove, false);
     }
 
-    public float GetCost(WorldState worldState) 
+    public float GetCost(WorldProperty worldState)
     {
-        if(costModifiers.Count == 0)
+        if (costModifiers.Count == 0)
             return baseCost;
 
         float finalCost = 0f;
-        for(int i = 0; i < costModifiers.Count; ++i)
+        for (int i = 0; i < costModifiers.Count; ++i)
         {
             finalCost += worldState.CheckProperty(costModifiers[i].conditions, costModifiers[i].compareType) ? costModifiers[i].cost : 0f;
         }
@@ -93,7 +102,7 @@ public class Action
     }
 
     public void SetOwner(Agent _owner) { owner = _owner; }
-    public virtual bool Enter(ref WorldState worldState) 
+    public virtual bool Enter(ref WorldProperty worldState)
     {
         isComplete = false;
         if (!CheckPreconditions(worldState))
@@ -103,8 +112,8 @@ public class Action
         }
         return true;
     }
-    public virtual void Execute(ref WorldState worldState) {}
+    public virtual void Execute(ref WorldProperty worldState) { }
     public virtual void Fail() { owner.InvalidatePlan(); }
-    public virtual void Exit() {}
-    public virtual void Interrupt() {}
+    public virtual void Exit() { }
+    public virtual void Interrupt() { }
 }

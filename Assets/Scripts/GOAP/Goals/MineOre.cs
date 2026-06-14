@@ -4,9 +4,10 @@ using UnityEngine;
 [System.Serializable]
 public class MineOre : Goal
 {
-    public override void Evaluate(WorldState worldState)
+    public MineOre(Goal goal) : base(goal){}
+
+    public override void Evaluate(WorldProperty worldState)
     {
-        List<Furnace> fullFurnaces = World.Instance.GetFurnacesWithIron();
-        weight = (fullFurnaces.Count == 0 && World.Instance.OreChunks.Count > 0) ? maxWeight : 0f;
+        weight = World.Instance.OreChunks.Count > 0 ? (int)priority : (int)GoalPriority.None;
     }
 }

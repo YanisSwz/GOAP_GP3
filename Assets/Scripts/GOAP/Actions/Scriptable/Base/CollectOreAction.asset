@@ -17,7 +17,7 @@ MonoBehaviour:
     baseCost: 1
     costModifiers: []
     mustHaveProperties: 8
-    mustNotHaveProperties: 0
+    mustNotHaveProperties: 6
     propertiesToAdd: 2
-    propertiesToRemove: 0
+    propertiesToRemove: 8
     miningRate: 1

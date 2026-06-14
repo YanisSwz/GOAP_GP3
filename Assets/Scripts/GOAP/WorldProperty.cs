@@ -22,21 +22,23 @@ public enum CompareType
 }
 
 [System.Serializable]
-public class WorldState
+public class WorldProperty
 {
-    public WorldState(WorldState other) 
+    public WorldProperty() { }
+
+    public WorldProperty(WorldProperty other) 
     {
         properties = other.properties;
     }
 
-    public WorldState(WorldStateProperty _properties) 
+    public WorldProperty(WorldStateProperty _properties) 
     {
         properties = _properties;
     }
 
     [SerializeField]
     private WorldStateProperty properties = WorldStateProperty.None;
-    public WorldStateProperty Properties { get { return properties; } }
+    public WorldStateProperty Properties { get { return properties; } set { properties = value; } }
 
     public void SetProperty(WorldStateProperty property, bool value)
     {
